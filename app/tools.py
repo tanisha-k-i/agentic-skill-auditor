@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import re
 
-from . import matching
+from . import matching, retrieval
 
 
 def list_skills() -> list[str]:
@@ -37,3 +37,12 @@ def retrieve_evidence(description: str, skill: str, expanded: bool = False) -> l
 
 def judge_tags(description: str, tags: list[str]) -> dict:
     return matching.evaluate(description, tags)
+
+
+def semantic_evidence(description: str, skill: str, top_k: int = 3) -> list[str]:
+    """Vector-search the JD sentences for a skill using TF-IDF cosine similarity."""
+    docs = sentences(description)
+    if not docs:
+        return []
+    index = retrieval.build(docs)
+    return [hit["text"] for hit in retrieval.search(index, skill, top_k=top_k)]

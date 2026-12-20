@@ -78,8 +78,12 @@ def critique_node(state: AuditState) -> dict:
 
 def refine_node(state: AuditState) -> dict:
     expanded = {}
+    vector_hits = 0
     for skill in state["verdict"]["missing_required"]:
-        expanded[skill] = tools.retrieve_evidence(state["description"], skill, expanded=True)
+        keyword_hits = tools.retrieve_evidence(state["description"], skill, expanded=True)
+        semantic_hits = tools.semantic_evidence(state["description"], skill)
+        vector_hits += len(semantic_hits)
+        expanded[skill] = list(dict.fromkeys(keyword_hits + semantic_hits))
     evidence = dict(state.get("evidence", {}))
     evidence.update(expanded)
     return {
@@ -89,6 +93,7 @@ def refine_node(state: AuditState) -> dict:
                 "step": "refine",
                 "expanded": list(expanded),
                 "sentences": sum(len(v) for v in expanded.values()),
+                "vector_hits": vector_hits,
             }
         ],
     }

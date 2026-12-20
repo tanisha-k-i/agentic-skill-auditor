@@ -59,7 +59,7 @@ docker run -p 8000:8000 agentic-skill-auditor
 pytest -q
 ```
 
-11 tests: graph routing and refinement, tool behaviour, API round-trip and persistence.
+14 tests: graph routing and refinement, tool behaviour, TF-IDF vector retrieval, API round-trip and persistence.
 
 ## Example
 
@@ -78,11 +78,12 @@ Then read `verdict.precision`, `verdict.required_recall`, `verdict.missing_requi
 - **Trace as a first-class output.** Every step is append-only and returned to the UI, so a verdict can be audited.
 - **Bounded autonomy.** The refine loop runs at most once more, so the agent cannot spin.
 - **Evidence before judgement.** Each skill is retrieved from the JD before a verdict is computed.
+- **Vector retrieval, no service required.** `app/retrieval.py` is a small TF-IDF cosine index used by the refine step. It is the seam where a neural embedding model and a vector database such as Qdrant can be swapped in.
 
 ## Limitations
 
 - Understanding is heuristic (cue words, controlled vocabulary), not semantic.
-- No embeddings or vector store yet; retrieval is sentence matching.
+- No neural embeddings or vector database yet; retrieval is TF-IDF cosine (`app/retrieval.py`).
 - No auth or rate limiting.
 - The Next.js app is shipped as source and has not been built in CI.
 
