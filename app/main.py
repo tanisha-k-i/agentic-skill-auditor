@@ -1,9 +1,11 @@
 """Agentic Skill-Tag Auditor API."""
 from __future__ import annotations
 
+import os
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException, Query
+from fastapi.middleware.cors import CORSMiddleware
 
 from . import agent, db, matching, schemas
 
@@ -22,6 +24,13 @@ app = FastAPI(
         "once before returning a verdict with a full trace."
     ),
     lifespan=lifespan,
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[o.strip() for o in os.environ.get("ALLOWED_ORIGINS", "*").split(",") if o.strip()],
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 
