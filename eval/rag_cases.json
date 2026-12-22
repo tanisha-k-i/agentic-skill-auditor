@@ -1,0 +1,38 @@
+[
+  {
+    "id": "python-required",
+    "description": "Required: Python and SQL. You will build data pipelines.",
+    "skill": "Python",
+    "relevant": "Python"
+  },
+  {
+    "id": "docker-nice",
+    "description": "Nice to have: Docker and Kubernetes for deployment.",
+    "skill": "Docker",
+    "relevant": "Docker"
+  },
+  {
+    "id": "cnn-vision",
+    "description": "Strong computer vision background with CNN models and image classification.",
+    "skill": "CNN",
+    "relevant": "CNN"
+  },
+  {
+    "id": "ml-evaluation",
+    "description": "You will evaluate machine learning models using cross-validation and held-out data.",
+    "skill": "Machine Learning",
+    "relevant": "machine learning"
+  },
+  {
+    "id": "excel-reporting",
+    "description": "Advanced Excel for weekly reporting. We are a bakery in Pune.",
+    "skill": "Excel",
+    "relevant": "Excel"
+  },
+  {
+    "id": "llm-prompting",
+    "description": "Experience with LLM APIs and prompt engineering for production features.",
+    "skill": "Prompt Engineering",
+    "relevant": "prompt engineering"
+  }
+]

@@ -7,7 +7,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 
-from . import agent, db, matching, schemas
+from . import agent, db, matching, rag, schemas
 
 
 @asynccontextmanager
@@ -48,6 +48,11 @@ def skills() -> list[str]:
 def audit(payload: schemas.AuditRequest) -> dict:
     run = agent.run_audit(payload.description, payload.tags)
     return db.create_audit(payload.description, payload.tags, run)
+
+
+@app.post("/rag")
+def rag_answer(payload: schemas.RagRequest) -> dict:
+    return rag.answer(payload.description, payload.skill)
 
 
 @app.get("/audits", response_model=list[schemas.AuditRecord])

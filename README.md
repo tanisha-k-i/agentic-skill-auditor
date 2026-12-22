@@ -29,6 +29,7 @@ State is a typed `AuditState`; the `trace` field uses an append reducer, so ever
 | GET | `/health` | Service status |
 | GET | `/skills` | The controlled skill list (54) |
 | POST | `/audit` | Runs the agent, saves the run, returns verdict + trace |
+| POST | `/rag` | Retrieves evidence for a skill and answers with citations |
 | GET | `/audits` | Recent runs |
 | GET | `/audits/{id}` | One run with its trace |
 
@@ -59,7 +60,7 @@ docker run -p 8000:8000 agentic-skill-auditor
 pytest -q
 ```
 
-14 tests: graph routing and refinement, tool behaviour, TF-IDF vector retrieval, API round-trip and persistence.
+18 tests: graph routing and refinement, tools, TF-IDF retrieval, hashed-embedding RAG with citations, API round-trip and persistence.
 
 ## Example
 
@@ -79,6 +80,7 @@ Then read `verdict.precision`, `verdict.required_recall`, `verdict.missing_requi
 - **Bounded autonomy.** The refine loop runs at most once more, so the agent cannot spin.
 - **Evidence before judgement.** Each skill is retrieved from the JD before a verdict is computed.
 - **Vector retrieval, no service required.** `app/retrieval.py` is a small TF-IDF cosine index used by the refine step. It is the seam where a neural embedding model and a vector database such as Qdrant can be swapped in.
+- **RAG with citations.** `app/rag.py` embeds JD sentences with deterministic hashed vectors, retrieves the top-k in an in-memory store, and answers extractively with citations; an LLM is used only when `OPENAI_API_KEY` is set. `eval/run_rag_eval.py` measures retrieval hit-rate (6/6 at k=3).
 
 ## Limitations
 

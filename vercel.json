@@ -4,5 +4,5 @@
       "includeFiles": "app/**,data/**"
     }
   },
-  "rewrites": [{ "source": "/(.*)", "destination": "/api/index" }]
+  "rewrites": [{ "source": "/(.*)", "destination": "/api" }]
 }
