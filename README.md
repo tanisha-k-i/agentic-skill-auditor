@@ -103,6 +103,12 @@ tests/         # pytest
 data/skills.json
 ```
 
+## Deploy
+
+**Backend (Render):** the repo ships a `render.yaml` blueprint. In Render: New → Blueprint → connect this GitHub repo → Apply. It builds the Dockerfile, health-checks `/health`, and gives you a public URL.
+
+**Frontend (Vercel):** deploy the `web` directory as a Next.js project, set `NEXT_PUBLIC_API_URL` to the Render URL, then redeploy.
+
 ## Author
 
 Tanisha Kumari - [Portfolio](https://tanisha-k-i.github.io/personal-portfolio/) · [GitHub](https://github.com/tanisha-k-i) · [LinkedIn](https://www.linkedin.com/in/tanisha045)

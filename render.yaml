@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: agentic-skill-auditor-api
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: DB_PATH
+        value: /tmp/audits.db
+      - key: ALLOWED_ORIGINS
+        value: "*"
